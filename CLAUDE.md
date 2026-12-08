@@ -75,7 +75,7 @@ Owner and game master: @voorest (the only admin). Live: https://mafiabcn.com (do
 - `?lang=en|uk` in the address sets the site language (and is removed when the visitor switches language).
 - **Privacy** (Dec 2026): `/about#privacy` section "Приватність" (who sees what: everyone = nicks/games/ratings; members = short names + photos; only the player and the game master = first/last name and linked Telegram; only home + about indexed; no ads or third-party tracking, the only cookie is the login one; bot writes only after Start, /stop; photo removable on own page, anything else via the game master). Linked from the footer, the "My details" heading and the bot's /start reply. In-app links with `#part` scroll to that part (`go()`).
 - `/about` ("Про Mafia BCN", footer link): who we are, how the game works, roles, what the site shows, "want to play?" with a "Write to the game master in Telegram" button (t.me/voorest). Visitors also see a one-line intro with a link on the dashboard.
-- Google Search Console: the owner verifies the domain himself (Cloudflare one-click), then submits `https://mafiabcn.com/sitemap.xml`.
+- Google Search Console: done 8 Dec 2026 (domain property mafiabcn.com, sitemap processed, 4 pages = home + about in uk/en).
 
 ## Login
 Telegram OpenID Connect (authorization code + PKCE). BotFather → Login Widget:
@@ -122,7 +122,7 @@ Sessions are stored in D1 as SHA-256 hashes; the cookie is HttpOnly.
 - Tables: `bot_chats`, `bot_posts`, `bot_post_messages` (message_id per chat, needed for edit/delete). Sends go out in batches of 40 per request (free plan allows 50 outgoing requests).
 
 ## Ratings (fair comparison, may be tuned)
-- `rating = (wins + K·avg) / (games + K)`, K = 5 (Settings).
+- `rating = (wins + K·avg) / (games + K)`, K = `priorWeight` in Settings (6 in production); `minGames` = 10 for titles and top lists. The owner is happy with both (Dec 2026).
 - Role ratings use each role's own average.
 - **Impact** ("Вплив", was "± exp.") = wins minus the wins expected from the roles a player received.
 - Titles: King (best rating, min games), Best Role Player (above average in 3+ roles), Best Sheriff/Don/Mafia/Citizen/Doctor/Maniac, Sharp Eye, Survivor, Most Loyal, Night Target.
@@ -144,5 +144,4 @@ Sessions are stored in D1 as SHA-256 hashes; the cookie is HttpOnly.
   - **Title notices**: a player gained or lost a title (King, Best Sheriff…), from comparing titles before and after the day.
   - **Monthly summary** (personal): games, best role, change vs last month.
 - Dropped: pair stats ("with whom you win"), sign-up polls (not planned for now). Postponed: Telegram Mini App (the website with its cached data check is enough).
-- Settings that are still open: rating formula details, which titles to keep.
 - Logo images (owner-made) are kept privately in `data/` (tg-logo-full.jpg, tg-logo-bot-full.jpg). The site header uses `public/images/logo.png` (180×180), shown round left of "Mafia BCN".
