@@ -181,6 +181,7 @@ export function commandReply(cmd, { firstName, isPrivate = true, playerId, nickn
       playerId ? `🔗 Ваш Telegram прив'язаний до гравця <b>${escHtml(nickname || '')}</b>.`
                : "🔗 Ваш Telegram ще не прив'язаний до гравця. Напишіть ведучому (@voorest), і він вас прив'яже.",
       `🌐 ${site}`,
+      `🔒 Що ми зберігаємо і хто це бачить: ${site}/about#privacy`,
     ].filter((l, i, a) => !(l === '' && a[i - 1] === ''));
     return lines.join('\n');
   }

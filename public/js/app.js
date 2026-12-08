@@ -334,7 +334,10 @@ function go(path, { replace = false } = {}) {
   history[replace ? 'replaceState' : 'pushState'](null, '', path);
   currentPath = location.pathname;
   route();
-  if (!replace) window.scrollTo(0, 0);
+  if (replace) return;
+  // a link with #part (e.g. /about#privacy) scrolls to that part, any other link to the top
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
 // A table row with data-href opens that page when clicked anywhere (not only on its link)
 document.addEventListener('click', e => {
@@ -1268,7 +1271,7 @@ function viewPlayer(id) {
       </div>
     </div>
     ${mine ? `<section class="card my-details">
-      <h2>${t('My details')} <span class="muted small">· ${t('private, only you and the game master see them')}</span></h2>
+      <h2>${t('My details')} <span class="muted small">· ${t('private, only you and the game master see them')} · <a href="/about#privacy">${t('Privacy')}</a></span></h2>
       <form id="myDetails" class="row gap wrap">
         <label class="field"><span>${t('First name')}</span><input name="first_name" value="${h(u.firstName || '')}" maxlength="100"></label>
         <label class="field"><span>${t('Last name')}</span><input name="last_name" value="${h(u.lastName || '')}" maxlength="100"></label>
@@ -1398,10 +1401,22 @@ function viewAbout() {
         <li>${t('Telegram bot <b>@mafia_bcn_bot</b>: send /mystats to get your own stats.')}</li>
       </ul>
 
+      <h2 id="privacy">${t('Privacy')}</h2>
+      <p>${t('We keep only what the stats need, and show each thing only to those who should see it:')}</p>
+      <ul>
+        <li>${t('<b>Everyone</b> sees nicks, games, roles, ratings and titles.')}</li>
+        <li>${t('<b>Players who log in with Telegram</b> also see short names and photos.')}</li>
+        <li>${t('<b>Only you and the game master</b> see your first and last name and which Telegram account is linked to you.')}</li>
+        <li>${t('Search engines show only the home page and this page. No ads and no third-party tracking; the only cookie is the login cookie.')}</li>
+        <li>${t('The bot writes only to people who pressed Start in it; /stop turns it off.')}</li>
+      </ul>
+      <p>${t('You can change or remove your photo yourself on your player page. To change or delete anything else about you, write to the game master.')}</p>
+
       <h2>${t('Want to play?')}</h2>
       <p>${t('New players are always welcome. No experience is needed: the game master explains the rules before the game.')}</p>
       <p class="row gap wrap"><a class="btn tg" href="https://t.me/voorest" target="_blank" rel="noopener">${t('Write to the game master in Telegram')}</a><a class="btn" href="/">${t('See the stats')}</a><a class="btn ghost" href="/games">${t('All games')}</a></p>
     </article>`;
+  if (location.hash === '#privacy') document.getElementById('privacy').scrollIntoView();
 }
 
 /* ============================================================
